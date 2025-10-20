@@ -1,5 +1,4 @@
 import os
-from datetime import timedelta
 
 from aiogram import Router, Bot
 from aiogram.filters import Command, CommandObject
@@ -41,18 +40,6 @@ async def set_message(message: Message, command: CommandObject):
         if filename in files:
             await FileManager.write(filename, data=data)
             msg_text = f'Файл {filename} обновлен!'
-    await message.answer(
-        text=msg_text,
-    )
-
-
-@admin_router.message(Command('antispam'))
-async def set_antispam(message: Message, command: CommandObject):
-    if command.args and command.args.isdigit():
-        config.ANTI_SPAM_SECONDS = timedelta(seconds=int(command.args))
-        msg_text = f'Антиспам установлен на {command.args} секунд'
-    else:
-        msg_text = 'Введите целое число'
     await message.answer(
         text=msg_text,
     )

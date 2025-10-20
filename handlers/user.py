@@ -1,19 +1,18 @@
-from datetime import datetime
-
 from aiogram import Router, Bot, F
 from aiogram.enums import ChatAction
-from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 import config
-from fsm.states import Antispam
+from database import add_user
 from keyboards import ikb_moderate
+from middleware import AntiSpam
 
 user_router = Router()
+user_router.message.middleware(AntiSpam())
 
 
 @user_router.message(F.text)
-async def text_messages(message: Message, bot: Bot, state: FSMContext):
+async def text_messages(message: Message, bot: Bot):
     await bot.send_chat_action(
         chat_id=message.from_user.id,
         action=ChatAction.TYPING,
@@ -26,9 +25,4 @@ async def text_messages(message: Message, bot: Bot, state: FSMContext):
     await message.answer(
         text='Сообщение отправлено на модерацию\nОжидайте ответа!'
     )
-    await state.set_state(Antispam.waiting)
-    await state.update_data(
-        {
-            'message_time': datetime.now(),
-        }
-    )
+    await add_user(message.from_user.id)

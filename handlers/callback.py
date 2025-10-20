@@ -3,6 +3,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery
 
 import config
+from database import remove_user
 from fsm.states import InputMessage
 from keyboards.buttons import ADMIN_BUTTONS
 from keyboards.callback_data import AdminCallback
@@ -27,6 +28,7 @@ async def moderate_result(callback: CallbackQuery, callback_data: AdminCallback,
             text=f'{ADMIN_BUTTONS[callback_data.button].reason}',
             show_alert=True,
         )
+        await remove_user(callback_data.user_tg_id)
     elif callback_data.button == 'publish':
         await bot.send_message(
             chat_id=config.CHANNEL_ID,
@@ -45,6 +47,7 @@ async def moderate_result(callback: CallbackQuery, callback_data: AdminCallback,
             chat_id=callback_data.user_tg_id,
             text='Ваше сообщение опубликовано в канале и ссылка!',
         )
+        await remove_user(callback_data.user_tg_id)
     elif callback_data.button == 'other':
         await state.set_state(InputMessage.input_text)
         await state.update_data(

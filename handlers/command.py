@@ -2,6 +2,7 @@ from aiogram import Router
 from aiogram.filters import Command
 from aiogram.types import Message
 
+from database import remove_user
 from utils.filemanager import FileManager
 
 command_router = Router()
@@ -13,3 +14,8 @@ async def all_commands(message: Message):
     await message.answer(
         text=msg_text,
     )
+
+
+@command_router.message(Command('reset'))
+async def all_commands(message: Message):
+    await remove_user(message.from_user.id)

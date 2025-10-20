@@ -5,11 +5,13 @@ from aiogram import Bot, Dispatcher
 import config
 import misc
 from handlers import main_router
+from database import create_table
 
 
 async def start_bot():
     bot = Bot(token=config.BOT_TOKEN)
     dp = Dispatcher()
+    await create_table()
     dp.startup.register(misc.start_up)
     dp.shutdown.register(misc.shutdown)
     dp.include_router(main_router)

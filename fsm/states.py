@@ -7,3 +7,4 @@ class InputMessage(StatesGroup):
 
 class Antispam(StatesGroup):
     waiting = State()
+    under_moderate = State()
