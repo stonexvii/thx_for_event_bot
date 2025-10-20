@@ -68,7 +68,7 @@ async def moderate_result(callback: CallbackQuery, callback_data: UserCallback, 
         text='Мы удалили твое сообщение из списка модерации',
         show_alert=True,
     )
-    await  bot.delete_message(
+    await bot.delete_message(
         chat_id=config.ADMIN_ID,
         message_id=callback_data.message_id,
     )
