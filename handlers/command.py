@@ -13,6 +13,7 @@ async def all_commands(message: Message):
     msg_text = await FileManager.read(message.text[1:])
     await message.answer(
         text=msg_text,
+        disable_web_page_preview=True,
     )
 
 

@@ -4,7 +4,7 @@ from aiogram.types import Message
 
 import config
 from database import add_user
-from keyboards import ikb_moderate
+from keyboards import ikb_moderate, ikb_delete_request
 from middleware import AntiSpam
 
 user_router = Router()
@@ -17,12 +17,13 @@ async def text_messages(message: Message, bot: Bot):
         chat_id=message.from_user.id,
         action=ChatAction.TYPING,
     )
-    await bot.send_message(
+    message_to_admin = await bot.send_message(
         chat_id=config.ADMIN_ID,
         text=message.text,
         reply_markup=ikb_moderate(message.from_user.id),
     )
     await message.answer(
-        text='Сообщение отправлено на модерацию\nОжидайте ответа!'
+        text='Сообщение отправлено на модерацию\nОжидайте ответа!',
+        reply_markup=ikb_delete_request(message_to_admin.message_id),
     )
     await add_user(message.from_user.id)

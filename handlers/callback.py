@@ -6,7 +6,7 @@ import config
 from database import remove_user
 from fsm.states import InputMessage
 from keyboards.buttons import ADMIN_BUTTONS
-from keyboards.callback_data import AdminCallback
+from keyboards.callback_data import AdminCallback, UserCallback
 from utils import FileManager
 
 callback_router = Router()
@@ -59,3 +59,20 @@ async def moderate_result(callback: CallbackQuery, callback_data: AdminCallback,
         await callback.answer(
             text='Введи текст',
         )
+
+
+@callback_router.callback_query(UserCallback.filter())
+async def moderate_result(callback: CallbackQuery, callback_data: UserCallback, bot: Bot, state: FSMContext):
+    await remove_user(callback.from_user.id)
+    await callback.answer(
+        text='Мы удалили твое сообщение из списка модерации',
+        show_alert=True,
+    )
+    await  bot.delete_message(
+        chat_id=config.ADMIN_ID,
+        message_id=callback_data.message_id,
+    )
+    await bot.delete_message(
+        chat_id=callback.from_user.id,
+        message_id=callback.message.message_id,
+    )

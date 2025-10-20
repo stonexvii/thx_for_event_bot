@@ -5,6 +5,7 @@ from aiogram.types import TelegramObject
 
 import config
 from database import get_user
+from utils import FileManager
 
 
 class AntiSpam(BaseMiddleware):
@@ -18,6 +19,7 @@ class AntiSpam(BaseMiddleware):
         if not user:
             result = await handler(update, data)
             return result
+        msg_text = await FileManager.read('antispam')
         await update.answer(
-            text='Ваше сообщение на модерации\nДождитесь обработки текущего сообщения перед отправкой следующего',
+            text=msg_text,
         )

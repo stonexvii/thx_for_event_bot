@@ -1,6 +1,8 @@
 import asyncio
 
 from aiogram import Bot, Dispatcher
+from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
 
 import config
 import misc
@@ -9,7 +11,12 @@ from database import create_table
 
 
 async def start_bot():
-    bot = Bot(token=config.BOT_TOKEN)
+    bot = Bot(
+        token=config.BOT_TOKEN,
+        default=DefaultBotProperties(
+            parse_mode=ParseMode.HTML,
+        )
+    )
     dp = Dispatcher()
     await create_table()
     dp.startup.register(misc.start_up)

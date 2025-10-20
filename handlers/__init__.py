@@ -1,10 +1,10 @@
 from aiogram import Router
 
 from .admin import admin_router
-from .command import command_router
 from .callback import callback_router
-from .user import user_router
+from .command import command_router
 from .fsm import fsm_router
+from .user import user_router
 
 main_router = Router()
 
