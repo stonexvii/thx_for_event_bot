@@ -5,9 +5,9 @@ from .callback_data import AdminCallback, UserCallback
 Button = namedtuple('Button', ['text', 'reason'])
 
 ADMIN_BUTTONS = {
-    'personal': Button('Персональные данные', 'Упоминание персональных данных'),
-    'ads': Button('Реклама', 'Сообщение содержит рекламу'),
-    'religion': Button('Религия', 'Религиозная тематика запрещена'),
+    'personal': Button('👤 Персональные данные', 'Упоминание персональных данных'),
+    'ads': Button('📢 Реклама', 'Сообщение содержит рекламу'),
+    'religion': Button('🙏 Религия', 'Религиозная тематика запрещена'),
 }
 
 
